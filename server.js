@@ -22,6 +22,7 @@ app.post('/soma', (req, res) => {
   try {
     const { numeros } = req.body;
     const resultado = validarESomar( numeros )
+    console.log(`O resultado da soma é: ${resultado}`)
     res.status(201).json({ result: `Dados recebidos com sucesso no servidor.` });
   } catch (error) {
     console.error(error);
