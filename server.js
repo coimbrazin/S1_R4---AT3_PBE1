@@ -1,35 +1,49 @@
 // Atividade 2
 
+
 const express = require('express');
 const app = express();
 const PORT = 8081;
 
+
 app.use(express.json());
 
-function validarESomar(pNumeros) {
-  for (const num of pNumeros) {
-    if (typeof num !== 'number' || isNaN(num)) {
-      throw new Error("As notas estão inválidas, tente novamente!");
+
+function validarDados(pNumeros) {
+    if (!Array.isArray(pNumeros) || pNumeros.length === 0) {
+        throw new Error("O parâmetro deve ser um Array e ele não pode estar vazio!");
     }
-  }
 
-  const soma = pNumeros.reduce((acumulador, valorAtual) => acumulador + valorAtual);
 
-  return soma;
+    for (const nota of pNumeros) {
+        if (typeof nota !== 'number' || isNaN(nota) /* Verifica se o valor fornecido no Array é um NaN - Not a Number pois o typeof identifica um valor NaN como number */) {
+            throw new Error("As notas estão inválidas, tente novamente!");
+        }
+    }
+
+
+    const soma = pNumeros.reduce((valorAnterior, valorAtual) => valorAnterior + valorAtual, 0);
+    
+    return soma;
 }
 
+
 app.post('/soma', (req, res) => {
-  try {
-    const { numeros } = req.body;
-    const resultado = validarESomar( numeros )
-    console.log(`O resultado da soma é: ${resultado}`)
-    res.status(201).json({ result: `Dados recebidos com sucesso no servidor.` });
-  } catch (error) {
-    console.error(error);
-    res.status(500).json({ errorMessage: error.message })
-  }
+    try {
+        const { numeros } = req.body;
+        const resultado = validarDados(numeros)
+        console.log(`O resultado da soma é: ${resultado}`);
+        res.status(201).json({
+            result: "Dados recebidos com sucesso no servidor.",
+            soma: resultado
+        })
+    } catch (error) {
+        console.error(error);
+        res.status(500).json({ errorMessage: error.message })
+    }
 });
 
+
 app.listen(PORT, () => {
-  console.log(`Servidor respondendo em: http://localhost:${PORT}`);
+    console.log(`Servidor respondendo em: http://localhost:${PORT}`);
 })
