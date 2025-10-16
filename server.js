@@ -3,7 +3,6 @@
 
 const express = require('express');
 const fs = require('fs');
-const { json } = require('stream/consumers');
 const app = express();
 const PORT = 8081;
 
@@ -45,7 +44,6 @@ function salvarRegistro(pUsuario) {
     const arquivo = './usuarios.json'
     let usuarios = [];
 
-
     if(fs.existsSync(arquivo)){
         const dadosArquivo = fs.readFileSync(arquivo, 'utf8');
         if (dadosArquivo){
@@ -53,9 +51,7 @@ function salvarRegistro(pUsuario) {
         }
     }
 
-
     usuarios.push(pUsuario)
-
 
     fs.writeFileSync(arquivo, JSON.stringify(usuarios, null, 2), 'utf8');
 }
