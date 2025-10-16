@@ -22,7 +22,7 @@ function validarDados(pNumeros) {
     }
 
 
-    const soma = pNumeros.reduce((valorAnterior, valorAtual) => valorAnterior + valorAtual, 0);
+    const soma = pNumeros.reduce((acumulador, valorAtual) => acumulador + valorAtual, 0);
     
     return soma;
 }
