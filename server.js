@@ -14,10 +14,10 @@ function somaNumeros(pNumeros) {
         throw new Error("O parâmetro deve ser um Array e ele não pode estar vazio!");
     }
 
-    return soma = pNumeros.reduce((valorAnterior, valorAtual) => {
+    return soma = pNumeros.reduce((acumulador, valorAtual) => {
         if (typeof valorAtual === 'number' && !isNaN(valorAtual)) {
-            return valorAnterior + valorAtual;
-        } return valorAnterior
+            return acumulador + valorAtual;
+        } return acumulador
     }, 0);
 }
 
