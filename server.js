@@ -17,10 +17,14 @@ function validarDados(pNumeros) {
 
     for (const nota of pNumeros) {
         if (typeof nota !== 'number' || isNaN(nota) /* Verifica se o valor fornecido no Array é um NaN - Not a Number pois o typeof identifica um valor NaN como number */) {
-            throw new Error("As notas estão inválidas, tente novamente!");
+            throw new Error("As notas devem conter apenas números");
         }
     }
 
+}
+
+function somarNumeros(pNumeros) {
+    validarDados(pNumeros)
 
     const soma = pNumeros.reduce((acumulador, valorAtual) => acumulador + valorAtual, 0);
     
@@ -31,7 +35,7 @@ function validarDados(pNumeros) {
 app.post('/soma', (req, res) => {
     try {
         const { numeros } = req.body;
-        const resultado = validarDados(numeros)
+        const resultado = somarNumeros(numeros)
         console.log(`O resultado da soma é: ${resultado}`);
         res.status(201).json({
             result: "Dados recebidos com sucesso no servidor.",
